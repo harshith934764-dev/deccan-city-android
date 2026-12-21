@@ -17,9 +17,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: android-actions/setup-android@v3
       - run: mkdir -p app/src/main/assets && cp DeccanCity37-Playable.html app/src/main/assets/index.html
-      - run: gradle :app:assembleDebug
+      - run: gradle :app:assembleDebug --stacktrace
       - run: cp app/build/outputs/apk/debug/app-debug.apk DECCAN-CITY-37.apk
       - uses: actions/upload-artifact@v4
         with:
