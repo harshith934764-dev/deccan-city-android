@@ -7,4 +7,10 @@ for old,new in [('id="runBtn" data-k="shift" hidden>Run','id="runBtn" data-k="sh
     s=s.replace(old,new)
 css='<style>@media (pointer:coarse){body.walking #joy13{display:block!important;width:clamp(112px,30vmin,146px);height:clamp(112px,30vmin,146px);touch-action:none;z-index:9}#stick13{pointer-events:none}body.walking #runBtn{display:inline-flex!important;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;touch-action:none}#runBtn svg,.run28 svg{pointer-events:none}}</style>'
 s=s.replace('</head>',css+'</head>',1)
+old='Ct+=o*(1-Math.exp(-n*18))'
+assert old in s
+s=s.replace(old,'Ct+=o*(1-Math.exp(-n*(G.joyId!==null?24:18)))',1)
+old='G.joyX=Math.hypot(t,i)<.10?0:t/s,G.joyY=Math.hypot(t,i)<.10?0:i/s'
+assert old in s
+s=s.replace(old,'G.joyX=Math.hypot(t,i)<.06?0:t/s,G.joyY=Math.hypot(t,i)<.06?0:i/s',1)
 p.write_text(s)
