@@ -13,6 +13,8 @@ for ref in references:
 assert (directory / "art/jubilee.webp").is_file(), "Missing local title art"
 assert len(list((directory / "assets").glob("*.mp3"))) >= 21, "Missing dialogue"
 assert len(list((directory / "assets").glob("game.generated-*.js"))) == 1, "Missing or duplicate game engine"
+for lite in ["lite.html", "lite.js", "lite-core.js"]:
+    assert (directory / lite).is_file(), f"Missing lightweight map: {lite}"
 files = sorted(p for p in directory.rglob("*") if p.is_file())
 assert all("://" not in ref for ref in references)
 if len(sys.argv) == 3:

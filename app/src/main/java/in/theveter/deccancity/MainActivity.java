@@ -49,7 +49,7 @@ public class MainActivity extends Activity {
     private boolean destroyed;
     private static final String TAG = "DECCAN_BOOT";
     private int bootGeneration;
-    private boolean lobbyReady;
+    private boolean lobbyReady, engineReady, engineLoading;
     private boolean recovering;
     private boolean previouslyInstalled() {
         try {
@@ -95,7 +95,7 @@ public class MainActivity extends Activity {
         TextView title = text("DECCAN CITY", 30, 0xfff5c16c);
         title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         body.addView(title);
-        body.addView(text("Jubilee Edition · Android 42",14,0xffcfdee5));
+        body.addView(text("Jubilee Edition · Android 43",14,0xffcfdee5));
         if (reason != null) {
             TextView note = text(reason,14,0xffffd49b);
             note.setPadding(0,dp(6),0,dp(6));
@@ -106,6 +106,7 @@ public class MainActivity extends Activity {
         int width = Math.min(dp(376), Math.max(dp(250),getResources().getDisplayMetrics().widthPixels-dp(48)));
         body.addView(launchButton("Play · Compatibility 3D","compatible",0xff24655d),new LinearLayout.LayoutParams(width,dp(52)));
         body.addView(launchButton("Play · Standard 3D","standard",0xff33475c),new LinearLayout.LayoutParams(width,dp(52)));
+        body.addView(launchButton("Play · Lightweight map","lite",0xff24655d),new LinearLayout.LayoutParams(width,dp(52)));
         body.addView(launchButton("Play · Safe 2D","safe",0xff33475c),new LinearLayout.LayoutParams(width,dp(52)));
         body.addView(text("Compatibility mode avoids WebGL. Your saved games are kept.",12,0xffa6bfca));
         setContentView(scroll);
@@ -115,7 +116,7 @@ public class MainActivity extends Activity {
         if (destroyed) return;
         closeWebView();
         launchMode = mode;
-        lobbyReady = false;
+        lobbyReady = false; engineReady = false; engineLoading = false;
         recovering = false;
         try {
             createWebView();
@@ -192,7 +193,7 @@ public class MainActivity extends Activity {
                 return true;
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError error) {
-                if (req.isForMainFrame() && req.getUrl().toString().startsWith(GAME)) {
+                if (req.isForMainFrame() && (req.getUrl().toString().startsWith(GAME) || req.getUrl().toString().startsWith(ORIGIN+"game/lite.html"))) {
                     Log.e(TAG,"Game page error: "+error.getErrorCode());
                     recoverLater(view,"The local game could not load. Try Compatibility 3D or Safe 2D.");
                 }
@@ -201,9 +202,17 @@ public class MainActivity extends Activity {
         game.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onConsoleMessage(ConsoleMessage message) {
                 if ("DECCAN_LOBBY_READY".equals(message.message())) { lobbyReady = true; Log.i(TAG, "Game lobby ready: "+launchMode); }
-                if ("DECCAN_GAME_READY".equals(message.message())) Log.i(TAG, "Game engine ready: "+launchMode);
+                if ("DECCAN_ENGINE_LOADING".equals(message.message()) && !engineLoading && !engineReady) {
+                    engineLoading = true;
+                    final WebView loadingView = game;
+                    if (loadingView != null) loadingView.postDelayed(() -> {
+                        if (game == loadingView && generation == bootGeneration && !engineReady)
+                            recoverLater(loadingView,"3D engine timed out. Try Lightweight map, which does not load 3D.");
+                    }, 30000);
+                }
+                if ("DECCAN_GAME_READY".equals(message.message())) { engineReady = true; engineLoading = false; Log.i(TAG, "Game engine ready: "+launchMode); }
                 if (message.message().startsWith("DECCAN_BOOT_FAILED"))
-                    recoverLater(game,"Game startup failed. Try Safe 2D or update Android System WebView.");
+                    recoverLater(game,"Game startup failed. Try Lightweight map or update Android System WebView.");
                 return super.onConsoleMessage(message);
             }
         });
@@ -221,7 +230,7 @@ public class MainActivity extends Activity {
         }
         game.postDelayed(() -> {
             if (generation == bootGeneration && game != null && !lobbyReady)
-                recoverLater(game,"Game loading timed out. Try Safe 2D or update Android System WebView.");
+                recoverLater(game,"Game loading timed out. Try Lightweight map or update Android System WebView.");
         }, 20000);
     }
 
@@ -301,7 +310,7 @@ public class MainActivity extends Activity {
         if (game != null) {
             String query = "standard".equals(launchMode) ? "?android=1" :
                 "?android=1&renderer=cpu&compat=1" + ("safe".equals(launchMode) ? "&safe=1" : "");
-            game.loadUrl(GAME+query);
+            game.loadUrl("lite".equals(launchMode) ? ORIGIN+"game/lite.html?android=1" : GAME+query);
         }
     }
 
@@ -338,6 +347,7 @@ public class MainActivity extends Activity {
         immerse();
     }
     @Override public void onBackPressed() {
+        if (game != null && game.getUrl() != null && game.getUrl().contains("/game/lite.html")) { showLauncher(null); return; }
         if (game != null && migrationPhase == 0 && isLocal(Uri.parse(game.getUrl() == null ? "" : game.getUrl()))) {
             game.evaluateJavascript("(function(){if(document.documentElement.classList.contains('title34')"
                 + "&&document.getElementById('prefs34')?.hidden&&document.getElementById('reset34')?.hidden&&document.getElementById('backupPanel41')?.hidden)"

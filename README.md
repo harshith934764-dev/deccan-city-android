@@ -1,6 +1,6 @@
 # DECCAN CITY — Android
 
-Android 42 brings the original Jubilee Release 40 web game into the offline
+Android 43 brings the original Jubilee Release 41 web game into the offline
 Android app. The application ID remains `in.theveter.deccancity`.
 The previous v37 standalone HTML and its control patch are retained for reference.
 
@@ -12,6 +12,13 @@ be uninstalled to install it. Uninstalling clears local saves. Back up progress
 before uninstalling. Physical device performance has not been measured.
 
 ## This build
+
+- Independent lightweight map mode with six locations, walking/driving, and separate
+  local saves. Use this option first on a phone that crashes during 3D loading.
+- 30-second engine startup watchdog, five additional map locations, regional stamps,
+  15 personal story itineraries, offline best-five Orbit Road results and new paints.
+- 113 automated checks passed locally; physical phone launch and FPS remain untested.
+
 
 - Six new playable adults: Dev, Sana, Nikhil, Priya, Imran and Leela.
 - Distinct portrait textures, outfits and pedestrian identities, mobile
