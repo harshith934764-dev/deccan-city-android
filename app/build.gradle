@@ -1,3 +1,21 @@
 plugins { id 'com.android.application' version '8.7.3' }
-android { namespace 'in.theveter.deccancity'; compileSdk 35
- defaultConfig { applicationId 'in.theveter.deccancity'; minSdk 26; targetSdk 35; versionCode 37; versionName '37' } }
+
+android {
+    namespace 'in.theveter.deccancity'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'in.theveter.deccancity'
+        minSdk 26
+        targetSdk 35
+        versionCode 38
+        versionName '38.0-jubilee'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

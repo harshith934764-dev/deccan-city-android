@@ -1,1 +1,36 @@
-# deccan-city-android
+# DECCAN CITY — Android
+
+Android 38 brings the original Jubilee Release 36 web game into the offline
+Android app. The application ID remains `in.theveter.deccancity`.
+The previous v37 standalone HTML and its control patch are retained for reference.
+
+## Install
+
+Get the APK from the repository's [Releases](https://github.com/harshith934764-dev/deccan-city-android/releases).
+The CI build is debug-signed; a prior independently debug-signed APK may have to
+be uninstalled to install it. Uninstalling clears local saves. Back up progress
+before uninstalling. Physical device performance has not been measured.
+
+## This build
+
+- Original Hyderabad-inspired city, nine characters, 18 vehicle choices, existing
+  careers, metro, garages, stories, gardens, weather and save slots.
+- Adjustable thumb sensitivity and control size, independent simultaneous touch
+  inputs, faster 360-degree movement, improved camera after entering/exiting
+  and resetting vehicles, camera recentering and adaptive graphics.
+- Neighborhood Explorer mission and checkpoint recovery.
+- Local bundled game files, fullscreen Android WebView with a secure local
+  asset origin, no external network permission. A best-effort migration copies
+  compatible checkpoint data from the old file origin on in-place upgrades.
+  Debug signature changes or uninstalling prevent that migration.
+- 60 FPS is a graphics target, not a guarantee. Select Automatic or Low if
+  necessary. Test gameplay on a physical phone before distributing widely.
+
+## Build
+
+`.github/workflows/android.yml` verifies the committed source archive checksum,
+runs the full Node test suite, builds the original Vite project, packages assets
+into the app, verifies the APK signature and byte-compares every bundled asset.
+The ZIP contains editable source, original assets, tests, and documentation.
+
+Browser edition: https://deccan-city-jubilee.glacialthistle256.chatgpt.site/

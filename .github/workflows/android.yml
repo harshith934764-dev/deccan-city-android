@@ -10,6 +10,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -25,14 +28,40 @@ jobs:
           if [ ! -d "$ANDROID_HOME/platforms/android-35" ] || [ ! -d "$ANDROID_HOME/build-tools/35.0.0" ]; then
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
           fi
-      - run: mkdir -p app/src/main/assets && cp DeccanCity37-Playable.html app/src/main/assets/index.html
-      - run: python3 mobile_controls.py
-      - run: gradle :app:assembleDebug --stacktrace
-      - run: cp app/build/outputs/apk/debug/app-debug.apk DECCAN-CITY-37.apk
+      - name: Verify and extract Jubilee source
+        run: |
+          echo "e531b3471100046e9d88c075a0c2827cde6a0b2b02e1d15642f5cde65aae392b  DeccanCity36-source.zip" | sha256sum -c
+          unzip -q DeccanCity36-source.zip
+      - name: Install locked game dependencies, test, and build
+        working-directory: DeccanCity36
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+      - name: Bundle game for offline Android use
+        run: |
+          mkdir -p app/src/main/assets/game
+          cp -a DeccanCity36/dist/. app/src/main/assets/game/
+          python3 tools/verify_assets.py app/src/main/assets/game
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --stacktrace
+      - name: Verify Android package
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk DECCAN-CITY-38-JUBILEE.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose DECCAN-CITY-38-JUBILEE.apk
+          python3 tools/verify_assets.py app/src/main/assets/game DECCAN-CITY-38-JUBILEE.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: DECCAN-CITY-37
-          path: DECCAN-CITY-37.apk
-      - run: gh release create "android-${GITHUB_RUN_ID}" DECCAN-CITY-37.apk --title 'DECCAN CITY 37' --notes 'Debug-signed Android build'
+          name: DECCAN-CITY-38-JUBILEE
+          path: DECCAN-CITY-38-JUBILEE.apk
+          if-no-files-found: error
+      - name: Publish debug APK
+        run: |
+          tag="android-${GITHUB_RUN_ID}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" DECCAN-CITY-38-JUBILEE.apk --clobber
+          else
+            gh release create "$tag" DECCAN-CITY-38-JUBILEE.apk --target "$GITHUB_SHA" --title 'DECCAN CITY 38 · Jubilee' --notes 'Debug-signed offline Android edition of Jubilee Release 36. Automated game checks and APK signature verification ran in CI; physical device testing is pending. A fresh debug signing key may prevent installation over an older APK.'
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
