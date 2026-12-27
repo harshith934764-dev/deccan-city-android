@@ -95,7 +95,7 @@ public class MainActivity extends Activity {
         TextView title = text("DECCAN CITY", 30, 0xfff5c16c);
         title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         body.addView(title);
-        body.addView(text("Jubilee Edition · Android 41",14,0xffcfdee5));
+        body.addView(text("Jubilee Edition · Android 42",14,0xffcfdee5));
         if (reason != null) {
             TextView note = text(reason,14,0xffffd49b);
             note.setPadding(0,dp(6),0,dp(6));

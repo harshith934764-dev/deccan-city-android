@@ -1,6 +1,6 @@
 # DECCAN CITY — Android
 
-Android 41 brings the original Jubilee Release 39 web game into the offline
+Android 42 brings the original Jubilee Release 40 web game into the offline
 Android app. The application ID remains `in.theveter.deccancity`.
 The previous v37 standalone HTML and its control patch are retained for reference.
 
@@ -13,6 +13,11 @@ before uninstalling. Physical device performance has not been measured.
 
 ## This build
 
+- Six new playable adults: Dev, Sana, Nikhil, Priya, Imran and Leela.
+- Distinct portrait textures, outfits and pedestrian identities, mobile
+  roster selector, and unchanged original save IDs. All 15 characters
+  can be backed up and restored.
+
 - Driving school: three untimed driving checkpoints and a ₹350 in-game reward.
 - Landmark passport: six collectible destinations and a completion bonus.
 - Portable, validated save backups available on the title screen. Copy saves
@@ -23,8 +28,8 @@ before uninstalling. Physical device performance has not been measured.
   after the game lobby is tapped.
 - WebView renderer crash recovery returns to the launcher instead of killing
   the game, with preserved save storage. Local JavaScript MIME types are explicit.
-- 103 automated game checks passed locally. Browser preview verified backup/restore,
-  landmark routing and driving-school startup. The prior Android emulator run
+- 105 automated game checks passed locally. Browser preview verified the full
+  15-character roster, new models, selection and checkpoint save. The prior Android emulator run
   timed out provisioning the SDK before installation. The separate emulator
   smoke job is available on manual workflow runs when virtualization is available.
   The original phone crash is not confirmed fixed until device testing.
@@ -36,7 +41,7 @@ before uninstalling. Physical device performance has not been measured.
   turning and idle poses, adaptive weather/reflections, and a corrected camera
   when restoring saved checkpoints. Previous release checks also passed.
 
-- Original Hyderabad-inspired city, nine characters, 18 vehicle choices, existing
+- Original Hyderabad-inspired city, 15 characters, 18 vehicle choices, existing
   careers, metro, garages, stories, gardens, weather and save slots.
 - Adjustable thumb sensitivity and control size, independent simultaneous touch
   inputs, faster 360-degree movement, improved camera after entering/exiting
