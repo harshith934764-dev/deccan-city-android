@@ -1,6 +1,6 @@
 # DECCAN CITY — Android
 
-Android 40 brings the original Jubilee Release 38 web game into the offline
+Android 41 brings the original Jubilee Release 39 web game into the offline
 Android app. The application ID remains `in.theveter.deccancity`.
 The previous v37 standalone HTML and its control patch are retained for reference.
 
@@ -13,13 +13,20 @@ before uninstalling. Physical device performance has not been measured.
 
 ## This build
 
+- Driving school: three untimed driving checkpoints and a ₹350 in-game reward.
+- Landmark passport: six collectible destinations and a completion bonus.
+- Portable, validated save backups available on the title screen. Copy saves
+  before reinstalling; import on compatible browser or Android editions.
+
 - Native lightweight launcher with Compatibility 3D, Standard 3D, and Safe 2D.
   The WebView starts only after a mode is selected; 3D initializes only
   after the game lobby is tapped.
 - WebView renderer crash recovery returns to the launcher instead of killing
   the game, with preserved save storage. Local JavaScript MIME types are explicit.
-- 97 automated tests passed; Compatibility 3D and Safe 2D preview tested.
-  The Android emulator smoke job runs when hardware virtualization is available.
+- 103 automated game checks passed locally. Browser preview verified backup/restore,
+  landmark routing and driving-school startup. The prior Android emulator run
+  timed out provisioning the SDK before installation. The separate emulator
+  smoke job is available on manual workflow runs when virtualization is available.
   The original phone crash is not confirmed fixed until device testing.
 
 - Three adaptive resident detail levels keep full detail near the camera and
