@@ -1,6 +1,6 @@
 # DECCAN CITY — Android
 
-Android 38 brings the original Jubilee Release 36 web game into the offline
+Android 39 brings the original Jubilee Release 37 web game into the offline
 Android app. The application ID remains `in.theveter.deccancity`.
 The previous v37 standalone HTML and its control patch are retained for reference.
 
@@ -12,6 +12,13 @@ be uninstalled to install it. Uninstalling clears local saves. Back up progress
 before uninstalling. Physical device performance has not been measured.
 
 ## This build
+
+- Three adaptive resident detail levels keep full detail near the camera and
+  in character preview. The medium tier reduces resident mesh triangles by
+  approximately 28–31% in the sampled models.
+- Improved original face proportions, animated skin illumination, refined
+  turning and idle poses, adaptive weather/reflections, and a corrected camera
+  when restoring saved checkpoints. All 94 automated game tests passed.
 
 - Original Hyderabad-inspired city, nine characters, 18 vehicle choices, existing
   careers, metro, garages, stories, gardens, weather and save slots.
